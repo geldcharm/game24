@@ -3,10 +3,12 @@ import { getRandomPuzzle } from '../puzzles';
 import NumberCard from './NumberCard';
 import OperationZone from './OperationZone';
 import BinaryRain from './BinaryRain';
+import Timer from './Timer';
 import './Game.css';
 import './MatrixHack.css';
 
 const MAX_LIVES = 3;
+const TIMER_SECONDS = 40;
 const CRYPTO_REWARD = 200;
 
 const STORY_INTROS = [
@@ -25,6 +27,7 @@ function getRandomIntro() {
 export default function MatrixHack({ onBack, addCoins }) {
   const [numbers, setNumbers] = useState([]);
   const [zones, setZones] = useState({ add: [], subtract: [], multiply: [], divide: [] });
+  const [timeLeft, setTimeLeft] = useState(TIMER_SECONDS);
   const [lives, setLives] = useState(MAX_LIVES);
   const [gameState, setGameState] = useState('playing');
   const [round, setRound] = useState(1);
@@ -42,6 +45,7 @@ export default function MatrixHack({ onBack, addCoins }) {
     nextId.current = 1;
     setNumbers(puzzle.map(n => ({ id: generateId(), value: n })));
     setZones({ add: [], subtract: [], multiply: [], divide: [] });
+    setTimeLeft(TIMER_SECONDS);
     setLives(MAX_LIVES);
     livesRef.current = MAX_LIVES;
     setGameState('playing');
@@ -56,6 +60,7 @@ export default function MatrixHack({ onBack, addCoins }) {
     nextId.current = 1;
     setNumbers(puzzle.map(n => ({ id: generateId(), value: n })));
     setZones({ add: [], subtract: [], multiply: [], divide: [] });
+    setTimeLeft(TIMER_SECONDS);
     setLives(MAX_LIVES);
     livesRef.current = MAX_LIVES;
     setGameState('playing');
@@ -66,6 +71,19 @@ export default function MatrixHack({ onBack, addCoins }) {
   };
 
   useEffect(() => { startNewGame(); }, [startNewGame]);
+
+  // Timer countdown
+  useEffect(() => {
+    if (gameState !== 'playing') return;
+    if (timeLeft <= 0) {
+      setGameState('lost-time');
+      return;
+    }
+    const interval = setInterval(() => {
+      setTimeLeft(t => t - 1);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [timeLeft, gameState]);
 
   // Handle binary rain miss — lose a life
   const handleMiss = useCallback(() => {
@@ -176,8 +194,10 @@ export default function MatrixHack({ onBack, addCoins }) {
     { key: 'divide', label: '÷', name: 'Split' },
   ];
 
+  const isUrgent = timeLeft <= 10;
+
   return (
-    <div className={`game matrix-hack-mode ${screenShake ? 'screen-shake' : ''}`}>
+    <div className={`game matrix-hack-mode ${screenShake ? 'screen-shake' : ''} ${isUrgent ? 'urgent' : ''}`}>
       {/* Binary Rain */}
       <BinaryRain
         active={gameState === 'playing'}
@@ -219,6 +239,9 @@ export default function MatrixHack({ onBack, addCoins }) {
         </div>
       </div>
 
+      {/* Timer */}
+      <Timer timeLeft={timeLeft} total={TIMER_SECONDS} />
+
       {/* WIN MODAL */}
       {gameState === 'won' && (
         <div className="overlay">
@@ -226,7 +249,7 @@ export default function MatrixHack({ onBack, addCoins }) {
             <div className="modal-decoration">/// FIREWALL BYPASSED ///</div>
             <h2>BREACHED</h2>
             <p className="modal-sub">
-              Node {round} cracked with {lives} {lives === 1 ? 'life' : 'lives'} remaining.
+              Node {round} cracked with {lives} {lives === 1 ? 'life' : 'lives'} and {timeLeft}s remaining.
               {destroyed > 0 && ` ${destroyed} threats neutralized.`}
             </p>
             <div className="crypto-reward">
@@ -249,6 +272,26 @@ export default function MatrixHack({ onBack, addCoins }) {
             <h2>FLATLINED</h2>
             <p className="modal-sub">
               Firewall overwhelmed your connection. System integrity: 0%.
+            </p>
+            <p className="modal-sub destroy-stat">
+              Threats neutralized: {destroyed} | Nodes cracked: {round - 1}
+            </p>
+            <div className="modal-ascii">{`[!!! CONNECTION TERMINATED !!!]`}</div>
+            <button onClick={startNewGame}>
+              <span className="btn-bracket">[</span> REBOOT & RECONNECT <span className="btn-bracket">]</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* LOST — time ran out */}
+      {gameState === 'lost-time' && (
+        <div className="overlay">
+          <div className="modal lose matrix-lose">
+            <div className="modal-decoration">!!! ALERT !!!</div>
+            <h2>TRACED</h2>
+            <p className="modal-sub">
+              Time expired. Security traced your location.
             </p>
             <p className="modal-sub destroy-stat">
               Threats neutralized: {destroyed} | Nodes cracked: {round - 1}
