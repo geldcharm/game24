@@ -1,0 +1,109 @@
+/* Speed Challenge specific styles */
+.speed-title {
+  color: #00e5ff !important;
+  text-shadow:
+    0 0 10px rgba(0, 229, 255, 0.8),
+    0 0 40px rgba(0, 229, 255, 0.4),
+    0 0 80px rgba(0, 229, 255, 0.2) !important;
+}
+
+.speed-tag {
+  background: rgba(0, 229, 255, 0.1) !important;
+  border-color: rgba(0, 229, 255, 0.3) !important;
+  color: #00e5ff !important;
+}
+
+/* Stopwatch */
+.stopwatch {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(0, 229, 255, 0.03);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+}
+
+.stopwatch-label {
+  font-size: 0.7rem;
+  color: #00e5ff;
+  opacity: 0.6;
+  letter-spacing: 2px;
+}
+
+.stopwatch-time {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #00e5ff;
+  text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+  letter-spacing: 3px;
+}
+
+/* Speed win modal */
+.speed-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0;
+  padding: 12px;
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 4px;
+}
+
+.speed-result-label {
+  font-size: 0.65rem;
+  color: #00e5ff;
+  opacity: 0.6;
+  letter-spacing: 2px;
+}
+
+.speed-result-time {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #00e5ff;
+  text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+.speed-win h2 {
+  color: #00e5ff !important;
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.5) !important;
+}
+
+.speed-win .modal-decoration {
+  color: #00e5ff !important;
+}
+
+.speed-win button {
+  border-color: rgba(0, 229, 255, 0.5) !important;
+  color: #00e5ff !important;
+}
+
+.speed-win button:hover {
+  background: rgba(0, 229, 255, 0.15) !important;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.3) !important;
+}
+
+.speed-share {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.speed-new {
+  border-color: rgba(0, 229, 255, 0.3) !important;
+  color: #00e5ff !important;
+}
+
+.speed-new:hover {
+  border-color: rgba(0, 229, 255, 0.6) !important;
+  background: rgba(0, 229, 255, 0.1) !important;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2) !important;
+}

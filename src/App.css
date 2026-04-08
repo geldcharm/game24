@@ -1,0 +1,46 @@
+.app {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(0, 255, 65, 0.03) 0%, transparent 40%),
+    linear-gradient(0deg, rgba(0, 255, 65, 0.02) 0%, transparent 30%);
+}
+
+/* Crypto Balance Bar */
+.crypto-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background: rgba(255, 170, 0, 0.08);
+  border: 1px solid rgba(255, 170, 0, 0.25);
+  border-radius: 2px;
+  margin-bottom: 10px;
+  align-self: flex-end;
+}
+
+.crypto-icon {
+  color: #ffaa00;
+  font-size: 1rem;
+  text-shadow: 0 0 6px rgba(255, 170, 0, 0.5);
+}
+
+.crypto-amount {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffaa00;
+  text-shadow: 0 0 6px rgba(255, 170, 0, 0.4);
+}
+
+.crypto-label {
+  font-size: 0.6rem;
+  color: #ffaa00;
+  opacity: 0.5;
+  letter-spacing: 2px;
+}

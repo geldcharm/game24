@@ -1,0 +1,180 @@
+/* ========================================
+   MATRIX HACK MODE
+   ======================================== */
+
+.matrix-hack-mode {
+  position: relative;
+  z-index: 51;
+}
+
+.matrix-title {
+  font-family: 'Orbitron', monospace;
+  color: #00ff41 !important;
+  text-shadow:
+    0 0 10px rgba(0, 255, 65, 0.8),
+    0 0 40px rgba(0, 255, 65, 0.4),
+    0 0 80px rgba(0, 255, 65, 0.2),
+    0 0 120px rgba(0, 255, 65, 0.1) !important;
+}
+
+.matrix-tag {
+  background: rgba(0, 255, 65, 0.1) !important;
+  border-color: rgba(0, 255, 65, 0.4) !important;
+}
+
+/* Screen shake on life lost */
+.screen-shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-6px) translateY(2px); }
+  20% { transform: translateX(5px) translateY(-2px); }
+  30% { transform: translateX(-4px) translateY(1px); }
+  40% { transform: translateX(4px) translateY(-1px); }
+  50% { transform: translateX(-3px); }
+  60% { transform: translateX(2px); }
+  70% { transform: translateX(-1px); }
+}
+
+/* Lives & Stats bar */
+.lives-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(0, 255, 65, 0.03);
+  border: 1px solid rgba(0, 255, 65, 0.12);
+  border-radius: 4px;
+  position: relative;
+}
+
+.lives-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.3), transparent);
+}
+
+.lives-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lives-label {
+  font-size: 0.65rem;
+  color: #00ff41;
+  opacity: 0.5;
+  letter-spacing: 2px;
+}
+
+.lives-hearts {
+  display: flex;
+  gap: 4px;
+}
+
+.life-pip {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.2rem;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.life-pip.alive {
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+}
+
+.life-pip.dead {
+  color: #ff0040;
+  text-shadow: 0 0 8px rgba(255, 0, 64, 0.4);
+  opacity: 0.4;
+}
+
+.destroy-counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.destroy-label {
+  font-size: 0.65rem;
+  color: #00e5ff;
+  opacity: 0.5;
+  letter-spacing: 1px;
+}
+
+.destroy-count {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00e5ff;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.4);
+}
+
+/* Win modal specific */
+.matrix-win h2 {
+  color: #00ff41 !important;
+  text-shadow:
+    0 0 20px rgba(0, 255, 65, 0.5),
+    0 0 60px rgba(0, 255, 65, 0.2) !important;
+}
+
+/* Lose modal specific */
+.matrix-lose h2 {
+  text-shadow:
+    0 0 20px rgba(255, 0, 64, 0.6),
+    0 0 60px rgba(255, 0, 64, 0.3) !important;
+}
+
+.destroy-stat {
+  color: #00e5ff !important;
+  font-size: 0.75rem !important;
+}
+
+/* Button colors */
+.matrix-new {
+  border-color: rgba(0, 255, 65, 0.3) !important;
+  color: #00ff41 !important;
+}
+
+.matrix-new:hover {
+  border-color: rgba(0, 255, 65, 0.6) !important;
+  background: rgba(0, 255, 65, 0.1) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.2) !important;
+}
+
+/* Make puzzle elements sit above binary rain */
+.matrix-hack-mode .number-tray,
+.matrix-hack-mode .zones-grid,
+.matrix-hack-mode .header,
+.matrix-hack-mode .lives-bar,
+.matrix-hack-mode .new-game-btn,
+.matrix-hack-mode .instructions {
+  position: relative;
+  z-index: 52;
+}
+
+/* Overlay needs to be above everything */
+.matrix-hack-mode .overlay {
+  z-index: 200;
+}
+
+@media (max-width: 400px) {
+  .lives-label, .destroy-label {
+    font-size: 0.55rem;
+  }
+
+  .life-pip {
+    font-size: 1rem;
+  }
+
+  .destroy-count {
+    font-size: 0.85rem;
+  }
+}

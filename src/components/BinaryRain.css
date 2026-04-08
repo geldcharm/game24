@@ -1,0 +1,75 @@
+.binary-rain-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.falling-digit {
+  position: absolute;
+  pointer-events: all;
+  touch-action: none;
+  /* Bigger hit area for reliable clicks/taps */
+  width: 48px;
+  height: 48px;
+  /* Offset by half size so it centers on the x% position */
+  margin-left: -24px;
+  margin-top: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 255, 65, 0.1);
+  border: 2px solid rgba(0, 255, 65, 0.4);
+  border-radius: 6px;
+  color: #00ff41;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: crosshair;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+  box-shadow: 0 0 14px rgba(0, 255, 65, 0.2);
+  padding: 0;
+  /* No transform — keeps click target aligned with visual */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.falling-digit:hover {
+  background: rgba(0, 255, 65, 0.25);
+  border-color: rgba(0, 255, 65, 0.8);
+  box-shadow: 0 0 24px rgba(0, 255, 65, 0.5);
+}
+
+.falling-digit:active {
+  background: rgba(0, 255, 65, 0.4);
+  transform: scale(0.8);
+  opacity: 0.5;
+}
+
+/* Bottom danger zone indicator */
+.binary-rain-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: linear-gradient(0deg, rgba(255, 0, 64, 0.2), transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 400px) {
+  .falling-digit {
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
+    font-size: 1rem;
+  }
+}

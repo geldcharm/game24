@@ -1,0 +1,250 @@
+.create-puzzle {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.create-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem !important;
+  color: #ffaa00 !important;
+  text-shadow:
+    0 0 10px rgba(255, 170, 0, 0.6),
+    0 0 40px rgba(255, 170, 0, 0.3) !important;
+}
+
+.create-section {
+  width: 100%;
+  background: rgba(255, 170, 0, 0.02);
+  border: 1px solid rgba(255, 170, 0, 0.1);
+  border-radius: 4px;
+  padding: 14px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  color: #ffaa00;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.section-hint {
+  font-size: 0.7rem;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+/* Number inputs */
+.number-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.number-input-wrap {
+  position: relative;
+}
+
+.number-input {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 170, 0, 0.05);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  border-radius: 4px;
+  color: #ffaa00;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -moz-appearance: textfield;
+}
+
+.number-input::-webkit-outer-spin-button,
+.number-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number-input:focus {
+  border-color: rgba(255, 170, 0, 0.6);
+  box-shadow: 0 0 15px rgba(255, 170, 0, 0.2);
+}
+
+/* Reward picker */
+.reward-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.reward-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 2px;
+  color: #ffaa00;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reward-btn.active {
+  background: rgba(255, 170, 0, 0.15);
+  border-color: rgba(255, 170, 0, 0.6);
+  box-shadow: 0 0 12px rgba(255, 170, 0, 0.2);
+}
+
+.reward-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.reward-diamond {
+  margin-right: 4px;
+}
+
+/* Timer picker */
+.timer-picker {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.timer-btn {
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 2px;
+  color: #ffaa00;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timer-btn.active {
+  background: rgba(255, 170, 0, 0.15);
+  border-color: rgba(255, 170, 0, 0.6);
+  box-shadow: 0 0 12px rgba(255, 170, 0, 0.2);
+}
+
+/* Error */
+.create-error {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255, 0, 64, 0.08);
+  border: 1px solid rgba(255, 0, 64, 0.3);
+  border-radius: 2px;
+  color: #ff0040;
+  font-size: 0.8rem;
+}
+
+.create-error span {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+/* Generate button */
+.generate-btn {
+  padding: 14px 32px;
+  background: transparent;
+  border: 1px solid rgba(255, 170, 0, 0.4);
+  border-radius: 2px;
+  color: #ffaa00;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.generate-btn:hover {
+  background: rgba(255, 170, 0, 0.12);
+  border-color: rgba(255, 170, 0, 0.7);
+  box-shadow: 0 0 25px rgba(255, 170, 0, 0.2);
+}
+
+/* Share section */
+.share-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-success {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  color: #ffaa00;
+  text-shadow: 0 0 8px rgba(255, 170, 0, 0.4);
+  padding: 10px;
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  border-radius: 2px;
+  background: rgba(255, 170, 0, 0.05);
+  width: 100%;
+  text-align: center;
+}
+
+.share-link-box {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.share-link-input {
+  flex: 1;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 2px;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  outline: none;
+}
+
+.copy-btn {
+  padding: 10px 18px;
+  background: rgba(255, 170, 0, 0.15);
+  border: 1px solid rgba(255, 170, 0, 0.4);
+  border-radius: 2px;
+  color: #ffaa00;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  background: rgba(255, 170, 0, 0.25);
+}
+
+.share-hint {
+  font-size: 0.7rem;
+  color: #888;
+  text-align: center;
+}
+
+@media (max-width: 400px) {
+  .number-input {
+    width: 52px;
+    height: 52px;
+    font-size: 1.1rem;
+  }
+
+  .reward-btn, .timer-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
