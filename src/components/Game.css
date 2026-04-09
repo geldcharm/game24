@@ -697,6 +697,54 @@
   100% { transform: translateY(120vh); }
 }
 
+/* ---- TOUCH DRAG GHOST ----
+   Floating element that follows the finger during a touch drag.
+   Created/positioned imperatively from useTouchDrag.js. */
+.touch-drag-ghost {
+  position: fixed;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #00ff41;
+  background: rgba(0, 20, 5, 0.95);
+  border: 2px solid #00ff41;
+  border-radius: 6px;
+  box-shadow:
+    0 0 20px rgba(0, 255, 65, 0.6),
+    0 0 40px rgba(0, 255, 65, 0.3),
+    inset 0 0 15px rgba(0, 255, 65, 0.15);
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.9);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1.1);
+  transition: none;
+}
+
+/* Source card while a touch drag is in flight — make it visible but ghosted */
+.number-card.touch-source {
+  opacity: 0.35;
+  border-style: dashed;
+}
+
+/* Drop target highlight while finger is hovering during a touch drag */
+.operation-zone.touch-hover {
+  border-color: #00ff41 !important;
+  background: rgba(0, 255, 65, 0.08) !important;
+  box-shadow: 0 0 25px rgba(0, 255, 65, 0.4) !important;
+  transform: scale(1.02);
+}
+
+.number-tray.touch-hover {
+  border-color: #00ff41 !important;
+  background: rgba(0, 255, 65, 0.06) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3) !important;
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 400px) {
   .title {

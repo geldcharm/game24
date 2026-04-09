@@ -3,6 +3,7 @@ import { getRandomPuzzle } from '../puzzles';
 import NumberCard from './NumberCard';
 import OperationZone from './OperationZone';
 import Timer from './Timer';
+import useTouchDrag from '../useTouchDrag';
 import './Game.css';
 
 const TIMER_SECONDS = 120;
@@ -124,10 +125,11 @@ export default function Game({ onBack, addCoins }) {
     }
   };
 
-  const handleDrop = (zoneName) => {
-    if (!dragItem || gameState !== 'playing') return;
+  const handleDrop = (zoneName, itemArg) => {
+    const item = itemArg || dragItem;
+    if (!item || gameState !== 'playing') return;
 
-    if (dragItem.source === zoneName) {
+    if (item.source === zoneName) {
       setDragItem(null);
       return;
     }
@@ -135,21 +137,21 @@ export default function Game({ onBack, addCoins }) {
     const zoneItems = zones[zoneName];
 
     if (zoneItems.length === 0) {
-      removeItemFromSource(dragItem);
+      removeItemFromSource(item);
       setZones(prev => ({
         ...prev,
-        [zoneName]: [{ id: dragItem.id, value: dragItem.value }],
+        [zoneName]: [{ id: item.id, value: item.value }],
       }));
     } else if (zoneItems.length === 1) {
       const existing = zoneItems[0];
-      const result = compute(zoneName, existing.value, dragItem.value);
+      const result = compute(zoneName, existing.value, item.value);
 
       if (result === null) {
         setDragItem(null);
         return;
       }
 
-      removeItemFromSource(dragItem);
+      removeItemFromSource(item);
       setZones(prev => ({
         ...prev,
         [zoneName]: [{ id: generateId(), value: result }],
@@ -162,15 +164,16 @@ export default function Game({ onBack, addCoins }) {
     setDragItem(null);
   };
 
-  const handleDropToTray = () => {
-    if (!dragItem || gameState !== 'playing') return;
-    if (dragItem.source === 'tray') {
+  const handleDropToTray = (itemArg) => {
+    const item = itemArg || dragItem;
+    if (!item || gameState !== 'playing') return;
+    if (item.source === 'tray') {
       setDragItem(null);
       return;
     }
 
-    removeItemFromSource(dragItem);
-    setNumbers(prev => [...prev, { id: dragItem.id, value: dragItem.value }]);
+    removeItemFromSource(item);
+    setNumbers(prev => [...prev, { id: item.id, value: item.value }]);
     setDragItem(null);
   };
 
@@ -178,45 +181,20 @@ export default function Game({ onBack, addCoins }) {
     setDragItem({ id, value, source });
   };
 
-  // Touch handling
-  const touchRef = useRef(null);
-  const dropTargetsRef = useRef({});
+  // Touch drag — floating ghost + live target highlight
+  const onTouchDrop = useCallback((target, item) => {
+    if (target === 'tray') handleDropToTray(item);
+    else handleDrop(target, item);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zones, gameState]);
 
-  const registerDropTarget = (name, element) => {
-    dropTargetsRef.current[name] = element;
-  };
-
-  const findDropTarget = (x, y) => {
-    for (const [name, el] of Object.entries(dropTargetsRef.current)) {
-      if (!el) continue;
-      const rect = el.getBoundingClientRect();
-      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
-        return name;
-      }
-    }
-    return null;
-  };
-
-  const handleTouchStart = (e, id, value, source) => {
-    const touch = e.touches[0];
-    touchRef.current = { id, value, source, startX: touch.clientX, startY: touch.clientY };
-    setDragItem({ id, value, source });
-  };
-
-  const handleTouchEnd = (e) => {
-    if (!touchRef.current) return;
-    const touch = e.changedTouches[0];
-    const target = findDropTarget(touch.clientX, touch.clientY);
-
-    if (target === 'tray') {
-      handleDropToTray();
-    } else if (target) {
-      handleDrop(target);
-    }
-
-    touchRef.current = null;
-    setDragItem(null);
-  };
+  const {
+    touchDragItem,
+    hoveredTarget,
+    registerDropTarget,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useTouchDrag({ onDrop: onTouchDrop });
 
   const operations = [
     { key: 'add', label: '+', name: 'Inject' },
@@ -304,10 +282,10 @@ export default function Game({ onBack, addCoins }) {
 
       {/* Encryption Keys (Number Tray) */}
       <div
-        className={`number-tray ${dragItem ? 'drop-active' : ''}`}
+        className={`number-tray ${dragItem || touchDragItem ? 'drop-active' : ''} ${hoveredTarget === 'tray' && touchDragItem && touchDragItem.source !== 'tray' ? 'touch-hover' : ''}`}
         ref={el => registerDropTarget('tray', el)}
         onDragOver={e => e.preventDefault()}
-        onDrop={handleDropToTray}
+        onDrop={() => handleDropToTray()}
       >
         <p className="tray-label">{'>'} ENCRYPTION KEYS</p>
         <div className="tray-numbers">
@@ -321,6 +299,7 @@ export default function Game({ onBack, addCoins }) {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
               isDragging={dragItem && dragItem.id === n.id}
+              isTouchSource={touchDragItem && touchDragItem.id === n.id}
             />
           ))}
           {numbers.length === 0 && (
@@ -345,6 +324,8 @@ export default function Game({ onBack, addCoins }) {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             dragItem={dragItem}
+            touchDragItem={touchDragItem}
+            hoveredTarget={hoveredTarget}
             registerDropTarget={registerDropTarget}
           />
         ))}

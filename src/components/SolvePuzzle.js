@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import NumberCard from './NumberCard';
 import OperationZone from './OperationZone';
 import Timer from './Timer';
+import useTouchDrag from '../useTouchDrag';
 import './Game.css';
 import './SolvePuzzle.css';
 
@@ -74,56 +75,48 @@ export default function SolvePuzzle({ puzzle, onBack, addCoins, mode }) {
     }
   };
 
-  const handleDrop = (zoneName) => {
-    if (!dragItem || gameState !== 'playing') return;
-    if (dragItem.source === zoneName) { setDragItem(null); return; }
+  const handleDrop = (zoneName, itemArg) => {
+    const item = itemArg || dragItem;
+    if (!item || gameState !== 'playing') return;
+    if (item.source === zoneName) { setDragItem(null); return; }
     const zoneItems = zones[zoneName];
     if (zoneItems.length === 0) {
-      removeItemFromSource(dragItem);
-      setZones(prev => ({ ...prev, [zoneName]: [{ id: dragItem.id, value: dragItem.value }] }));
+      removeItemFromSource(item);
+      setZones(prev => ({ ...prev, [zoneName]: [{ id: item.id, value: item.value }] }));
     } else if (zoneItems.length === 1) {
-      const result = compute(zoneName, zoneItems[0].value, dragItem.value);
+      const result = compute(zoneName, zoneItems[0].value, item.value);
       if (result === null) { setDragItem(null); return; }
-      removeItemFromSource(dragItem);
+      removeItemFromSource(item);
       setZones(prev => ({ ...prev, [zoneName]: [{ id: generateId(), value: result }] }));
     } else { setDragItem(null); return; }
     setDragItem(null);
   };
 
-  const handleDropToTray = () => {
-    if (!dragItem || gameState !== 'playing') return;
-    if (dragItem.source === 'tray') { setDragItem(null); return; }
-    removeItemFromSource(dragItem);
-    setNumbers(prev => [...prev, { id: dragItem.id, value: dragItem.value }]);
+  const handleDropToTray = (itemArg) => {
+    const item = itemArg || dragItem;
+    if (!item || gameState !== 'playing') return;
+    if (item.source === 'tray') { setDragItem(null); return; }
+    removeItemFromSource(item);
+    setNumbers(prev => [...prev, { id: item.id, value: item.value }]);
     setDragItem(null);
   };
 
   const handleDragStart = (id, value, source) => { setDragItem({ id, value, source }); };
 
-  const touchRef = useRef(null);
-  const dropTargetsRef = useRef({});
-  const registerDropTarget = (name, el) => { dropTargetsRef.current[name] = el; };
-  const findDropTarget = (x, y) => {
-    for (const [name, el] of Object.entries(dropTargetsRef.current)) {
-      if (!el) continue;
-      const r = el.getBoundingClientRect();
-      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return name;
-    }
-    return null;
-  };
-  const handleTouchStart = (e, id, value, source) => {
-    touchRef.current = { id, value, source };
-    setDragItem({ id, value, source });
-  };
-  const handleTouchEnd = (e) => {
-    if (!touchRef.current) return;
-    const touch = e.changedTouches[0];
-    const target = findDropTarget(touch.clientX, touch.clientY);
-    if (target === 'tray') handleDropToTray();
-    else if (target) handleDrop(target);
-    touchRef.current = null;
-    setDragItem(null);
-  };
+  // Touch drag — floating ghost + live target highlight
+  const onTouchDrop = useCallback((target, item) => {
+    if (target === 'tray') handleDropToTray(item);
+    else handleDrop(target, item);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zones, gameState]);
+
+  const {
+    touchDragItem,
+    hoveredTarget,
+    registerDropTarget,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useTouchDrag({ onDrop: onTouchDrop });
 
   const formatTime = (s) => `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
 
@@ -251,16 +244,17 @@ export default function SolvePuzzle({ puzzle, onBack, addCoins, mode }) {
 
       {/* Number Tray */}
       <div
-        className={`number-tray ${dragItem ? 'drop-active' : ''}`}
+        className={`number-tray ${dragItem || touchDragItem ? 'drop-active' : ''} ${hoveredTarget === 'tray' && touchDragItem && touchDragItem.source !== 'tray' ? 'touch-hover' : ''}`}
         ref={el => registerDropTarget('tray', el)}
-        onDragOver={e => e.preventDefault()} onDrop={handleDropToTray}
+        onDragOver={e => e.preventDefault()} onDrop={() => handleDropToTray()}
       >
         <p className="tray-label">{'>'} ENCRYPTION KEYS</p>
         <div className="tray-numbers">
           {numbers.map(n => (
             <NumberCard key={n.id} id={n.id} value={n.value} source="tray"
               onDragStart={handleDragStart} onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd} isDragging={dragItem && dragItem.id === n.id} />
+              onTouchEnd={handleTouchEnd} isDragging={dragItem && dragItem.id === n.id}
+              isTouchSource={touchDragItem && touchDragItem.id === n.id} />
           ))}
           {numbers.length === 0 && (
             <span className="empty-hint">{gameState === 'playing' ? '// drag decoded values here //' : ''}</span>
@@ -275,6 +269,7 @@ export default function SolvePuzzle({ puzzle, onBack, addCoins, mode }) {
             items={zones[op.key]} onDrop={() => handleDrop(op.key)}
             onDragStart={handleDragStart} onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd} dragItem={dragItem}
+            touchDragItem={touchDragItem} hoveredTarget={hoveredTarget}
             registerDropTarget={registerDropTarget} />
         ))}
       </div>

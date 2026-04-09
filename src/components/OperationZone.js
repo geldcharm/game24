@@ -11,6 +11,8 @@ export default function OperationZone({
   onTouchStart,
   onTouchEnd,
   dragItem,
+  touchDragItem,
+  hoveredTarget,
   registerDropTarget,
 }) {
   const handleDragOver = (e) => {
@@ -18,11 +20,13 @@ export default function OperationZone({
     e.dataTransfer.dropEffect = 'move';
   };
 
-  const isHighlighted = dragItem && dragItem.source !== opKey;
+  const activeDrag = dragItem || touchDragItem;
+  const isHighlighted = activeDrag && activeDrag.source !== opKey;
+  const isTouchHover = hoveredTarget === opKey && touchDragItem && touchDragItem.source !== opKey;
 
   return (
     <div
-      className={`operation-zone zone-${opKey} ${isHighlighted ? 'highlight' : ''}`}
+      className={`operation-zone zone-${opKey} ${isHighlighted ? 'highlight' : ''} ${isTouchHover ? 'touch-hover' : ''}`}
       ref={el => registerDropTarget(opKey, el)}
       onDragOver={handleDragOver}
       onDrop={onDrop}
@@ -46,6 +50,7 @@ export default function OperationZone({
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
               isDragging={dragItem && dragItem.id === item.id}
+              isTouchSource={touchDragItem && touchDragItem.id === item.id}
               isResult={items.length === 1 && item.value !== undefined}
             />
           </React.Fragment>
