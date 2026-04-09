@@ -2,7 +2,7 @@
   "name": "make24",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://geldcharm.github.io/24",
+  "homepage": "https://geldcharm.github.io/game24",
   "dependencies": {
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
