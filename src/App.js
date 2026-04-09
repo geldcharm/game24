@@ -4,6 +4,7 @@ import Game from './components/Game';
 import CreatePuzzle from './components/CreatePuzzle';
 import SpeedChallenge from './components/SpeedChallenge';
 import MatrixHack from './components/MatrixHack';
+import ChainHack from './components/ChainHack';
 import SolvePuzzle from './components/SolvePuzzle';
 import useCryptoBalance from './useCryptoBalance';
 import './App.css';
@@ -60,6 +61,7 @@ export default function App() {
           onCreate={() => setScreen('create')}
           onSpeed={() => setScreen('speed')}
           onMatrix={() => setScreen('matrix')}
+          onChain={() => setScreen('chain')}
         />
       )}
 
@@ -80,6 +82,13 @@ export default function App() {
 
       {screen === 'matrix' && (
         <MatrixHack
+          onBack={goToMenu}
+          addCoins={addCoins}
+        />
+      )}
+
+      {screen === 'chain' && (
+        <ChainHack
           onBack={goToMenu}
           addCoins={addCoins}
         />

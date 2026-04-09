@@ -1,7 +1,7 @@
 import React from 'react';
 import './MainMenu.css';
 
-export default function MainMenu({ onPlay, onCreate, onSpeed, onMatrix }) {
+export default function MainMenu({ onPlay, onCreate, onSpeed, onMatrix, onChain }) {
   return (
     <div className="menu">
       <div className="menu-header">
@@ -37,6 +37,15 @@ export default function MainMenu({ onPlay, onCreate, onSpeed, onMatrix }) {
           <div className="mode-info">
             <h3>MATRIX HACK</h3>
             <p>Binary rain incoming. Click the 1s and 0s before they hit the ground. Solve 24 to survive. 3 lives.</p>
+          </div>
+          <span className="mode-arrow">{'>'}</span>
+        </button>
+
+        <button className="mode-btn chain-btn" onClick={onChain}>
+          <div className="mode-icon">&#9783;</div>
+          <div className="mode-info">
+            <h3>CHAIN HACK</h3>
+            <p>Crack 5 nodes back-to-back in 1 minute. One wrong answer breaks the chain. Perfect run only.</p>
           </div>
           <span className="mode-arrow">{'>'}</span>
         </button>
