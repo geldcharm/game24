@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/game24/static/css/main.9730f5c9.css",
+    "main.js": "/game24/static/js/main.740e455c.js",
+    "index.html": "/game24/index.html",
+    "main.9730f5c9.css.map": "/game24/static/css/main.9730f5c9.css.map",
+    "main.740e455c.js.map": "/game24/static/js/main.740e455c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9730f5c9.css",
+    "static/js/main.740e455c.js"
+  ]
+}
